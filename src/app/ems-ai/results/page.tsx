@@ -3,6 +3,7 @@
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import FacilityFinder from '../components/FacilityFinder';
 
 function getRiskBadgeColor(risk: string) {
   switch (risk) {
@@ -540,6 +541,15 @@ function ResultsContent() {
             </div>
           </div>
         </div>
+
+        {/* Facility Finder */}
+        <FacilityFinder
+          riskLevel={riskLevel}
+          respiratoryRisk={respiratoryRisk}
+          cardiovascularRisk={cardiovascularRisk}
+          neurologicalRisk={neurologicalRisk}
+          patientNarrative={patientNarrative}
+        />
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
